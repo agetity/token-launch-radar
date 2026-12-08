@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — pre-token protocols ranked by implied launch value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="radar" aria-hidden="true"><span class="sweep"></span><i class="blip b1"></i><i class="blip b2"></i><i class="blip b3"></i></div>
+    <div>
+      <h1>Token Radar</h1>
+      <p class="tag">Protocols that record no token yet, ranked by what a launch could be worth — and how to farm each one.</p>
+    </div>
+  </div>
+  <div class="meta" id="meta"></div>
+</header>
+
+<section class="stats" id="stats"></section>
+
+<section class="model">
+  <h2>How the implied value is built</h2>
+  <p><strong>Implied value = TVL × peer multiple × momentum × endurance × reach.</strong>
+  The peer multiple is the median market-cap-to-TVL ratio of <em>tokenised</em> protocols in the same
+  category inside this snapshot, shrunk toward the all-category median when a category has few peers.
+  Momentum uses the 7-day TVL change (capped at ±25%), endurance rewards time tracked with no token
+  recorded (up to +30%), and reach adds 2% per extra chain (up to +16%). It is a claim about what a
+  launch could be worth if the record stayed as it is — not a prediction that a token will exist.
+  Wrapped, staked, bridged and exchange products are separated out; every watchlist protocol is on the board.</p>
+</section>
+
+<section class="controls" aria-label="Filters">
+  <label class="search">Search
+    <input id="q" type="search" placeholder="Name, slug, category, chain…" autocomplete="off">
+  </label>
+  <label>Category <select id="cat"></select></label>
+  <label>Chain <select id="chain"></select></label>
+  <label>Tier
+    <select id="tier">
+      <option value="">All tiers</option><option>S</option><option>A</option><option>B</option><option>C</option>
+    </select>
+  </label>
+  <label>Sort by
+    <select id="sort">
+      <option value="rank">Implied value</option>
+      <option value="score">Farm score</option>
+      <option value="tvl">TVL</option>
+      <option value="change">7-day change</option>
+    </select>
+  </label>
+  <label class="check"><input id="watch" type="checkbox"> Watchlist only</label>
+  <span class="count" id="count"></span>
+</section>
+
+<main class="layout">
+  <section class="board" aria-label="Ranked board">
+    <div class="thead">
+      <span>#</span><span>Protocol</span><span>Implied value</span><span>TVL</span><span>7d</span><span>Score</span><span>Tier</span>
+    </div>
+    <div id="rows"></div>
+    <button id="more" class="more" type="button">Show all rows</button>
+  </section>
+  <aside class="detail" id="detail" aria-label="Protocol detail"></aside>
+</main>
+
+<footer>
+  <p>Data: sealed DefiLlama snapshot (see header). “Records no token” is DefiLlama's record, not proof a token
+  does not exist. Farm plans are generic playbooks sized by protocol scale; verify any points program or
+  announcement through official channels, use one wallet, and never pay anyone for an allocation.</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
